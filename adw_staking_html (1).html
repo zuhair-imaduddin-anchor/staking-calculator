@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADW Staking Revenue Calculator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F4F5F7; color: #1A1D23; min-height: 100vh; }
+
+  header { background: #0B1F3A; padding: 28px 40px; display: flex; align-items: center; gap: 20px; }
+  .logo-mark { width: 42px; height: 42px; background: #1E6FD9; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -1px; flex-shrink: 0; }
+  header h1 { font-size: 20px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
+  header p  { font-size: 13px; color: #8A9BB5; margin-top: 2px; }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 60px; }
+
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .section-header h2 { font-size: 13px; font-weight: 600; color: #5A6478; text-transform: uppercase; letter-spacing: .7px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: #E2E6ED; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+  .summary-card { background: #fff; border-radius: 12px; padding: 20px 22px; border: 1px solid #E8ECF2; position: relative; overflow: hidden; }
+  .summary-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .summary-card.card-aum::before   { background: #6C7A96; }
+  .summary-card.card-gross::before { background: #27AE60; }
+  .summary-card.card-net::before   { background: #1E6FD9; }
+  .summary-card.card-anc::before   { background: #E67E22; }
+  .summary-card .card-label { font-size: 12px; color: #8A9BB5; font-weight: 500; margin-bottom: 8px; }
+  .summary-card .card-value { font-size: 26px; font-weight: 700; color: #1A1D23; letter-spacing: -0.5px; }
+  .summary-card.card-gross .card-value { color: #27AE60; }
+  .summary-card.card-net   .card-value { color: #1E6FD9; }
+  .summary-card.card-anc   .card-value { color: #E67E22; }
+
+  .anc-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 36px; }
+  .anc-tile { background: #FFF8F0; border: 1px solid #FADDBB; border-radius: 10px; padding: 14px 18px; }
+  .anc-tile .tl { font-size: 11px; color: #B06A1A; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .anc-tile .tv { font-size: 20px; font-weight: 700; color: #C05C10; }
+
+  .table-card { background: #fff; border-radius: 12px; border: 1px solid #E8ECF2; overflow: hidden; margin-bottom: 36px; }
+  .table-card-header { padding: 16px 22px; border-bottom: 1px solid #E8ECF2; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .table-card-header h3 { font-size: 14px; font-weight: 600; color: #1A1D23; }
+  .table-card-header span { font-size: 12px; color: #8A9BB5; }
+
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { padding: 10px 14px; text-align: right; font-size: 11px; font-weight: 600; color: #8A9BB5; background: #F8F9FC; border-bottom: 1px solid #E8ECF2; white-space: nowrap; }
+  thead th.left { text-align: left; }
+  tbody td { padding: 11px 14px; text-align: right; border-bottom: 1px solid #F2F4F8; color: #1A1D23; white-space: nowrap; vertical-align: middle; }
+  tbody td.left { text-align: left; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #FAFBFD; }
+  tbody tr:hover td.input-cell { background: #FAFBFD; }
+
+  .input-cell { position: relative; }
+  .input-cell input {
+    border: none; background: transparent; color: #1A1D23;
+    font-size: 13px; font-family: inherit; width: 100%; outline: none;
+    text-align: right; min-width: 90px;
+  }
+  .input-cell input:focus { background: #EEF4FF; border-radius: 5px; padding: 2px 6px; }
+  .input-cell input::placeholder { color: #C0C8D6; }
+  .input-cell.left input { text-align: left; }
+
+  tfoot td { padding: 10px 14px; }
+  .add-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1.5px dashed #C0C8D6; border-radius: 8px; background: transparent; color: #8A9BB5; font-size: 12px; font-weight: 500; cursor: pointer; transition: all .15s; }
+  .add-btn:hover { border-color: #1E6FD9; color: #1E6FD9; background: #EEF4FF; }
+
+  .del-btn { background: none; border: none; cursor: pointer; color: #C0C8D6; font-size: 18px; line-height: 1; padding: 0 2px; transition: color .15s; }
+  .del-btn:hover { color: #E74C3C; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .be-good { background: #D5F5E3; color: #1A7A43; }
+  .be-ok   { background: #FEF0D5; color: #9A5A0A; }
+  .be-bad  { background: #FCE8E8; color: #9A2121; }
+  .be-none { background: #F0F2F5; color: #8A9BB5; }
+
+  tr.total-row td { background: #F8F9FC; font-weight: 700; font-size: 13px; border-top: 2px solid #E8ECF2; border-bottom: none; }
+
+  .price-bar { background: #0B1F3A; border-radius: 10px; padding: 12px 20px; display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
+  .price-item { font-size: 12px; color: #8A9BB5; }
+  .price-item strong { color: #fff; font-weight: 600; }
+
+  .v-green  { color: #1E8449; font-weight: 500; }
+  .v-blue   { color: #1E6FD9; font-weight: 500; }
+  .v-orange { color: #C05C10; font-weight: 500; }
+  .v-muted  { color: #8A9BB5; }
+
+  @media (max-width: 900px) {
+    main { padding: 20px 16px 40px; }
+    header { padding: 20px 16px; }
+    .summary-grid, .anc-breakdown { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">AD</div>
+  <div>
+    <h1>ADW Staking Revenue Calculator</h1>
+    <p>Anchorage Digital Wealth · Internal use only</p>
+  </div>
+</header>
+
+<main>
+  <div class="price-bar" id="price-bar"></div>
+
+  <div class="section-header"><h2>Portfolio summary</h2><div class="section-line"></div></div>
+  <div class="summary-grid">
+    <div class="summary-card card-aum">
+      <div class="card-label">Total AUM staked</div>
+      <div class="card-value" id="s-aum">—</div>
+    </div>
+    <div class="summary-card card-gross">
+      <div class="card-label">Client gross staking rev</div>
+      <div class="card-value" id="s-gross">—</div>
+    </div>
+    <div class="summary-card card-net">
+      <div class="card-label">Client net staking rev</div>
+      <div class="card-value" id="s-net">—</div>
+    </div>
+    <div class="summary-card card-anc">
+      <div class="card-label">Anchorage total revenue</div>
+      <div class="card-value" id="s-anc">—</div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Anchorage revenue breakdown</h2><div class="section-line"></div></div>
+  <div class="anc-breakdown">
+    <div class="anc-tile"><div class="tl">ETH validator fee (10%)</div><div class="tv" id="a-efs">—</div></div>
+    <div class="anc-tile"><div class="tl">SOL external fee (3%)</div><div class="tv" id="a-sfs">—</div></div>
+    <div class="anc-tile"><div class="tl">Custody fee (20 bps)</div><div class="tv" id="a-cust">—</div></div>
+    <div class="anc-tile"><div class="tl">Seg wallet fees</div><div class="tv" id="a-seg">—</div></div>
+  </div>
+
+  <div class="section-header"><h2>PC accounts</h2><div class="section-line"></div></div>
+  <div class="table-card">
+    <div class="table-card-header">
+      <h3>Enter positions — type token quantity or dollar amount and the other syncs</h3>
+      <span>ETH 3% APY &nbsp;·&nbsp; SOL 5.5% APY</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left" style="width:28px"></th>
+            <th class="left" style="min-width:90px">PC name</th>
+            <th class="left" style="min-width:110px">Firm</th>
+            <th style="min-width:110px">ETH qty</th>
+            <th style="min-width:110px">ETH ($)</th>
+            <th style="min-width:110px">SOL qty</th>
+            <th style="min-width:110px">SOL ($)</th>
+            <th>AUM staked</th>
+            <th>Gross rev</th>
+            <th>Client net</th>
+            <th>Anc rev</th>
+            <th>Seg breakeven</th>
+          </tr>
+        </thead>
+        <tbody id="pc-body"></tbody>
+        <tfoot>
+          <tr><td colspan="12"><button class="add-btn" onclick="addRow()">+ Add PC</button></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Anchorage revenue per account</h2><div class="section-line"></div></div>
+  <div class="table-card">
+    <div class="table-card-header">
+      <h3>Fee breakdown by PC</h3>
+      <span>Custody 20 bps · Seg wallet $25/mo · ETH validator 10% · SOL external 3%</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left">PC name</th>
+            <th class="left">Firm</th>
+            <th class="left">AUM</th>
+            <th>ETH validator (10%)</th>
+            <th>SOL external (3%)</th>
+            <th>Custody (20 bps)</th>
+            <th>Seg wallet</th>
+            <th>Total Anc rev</th>
+          </tr>
+        </thead>
+        <tbody id="anc-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+const ETH_PRICE = 1637, SOL_PRICE = 65;
+const ETH_APY = 0.03, SOL_APY = 0.055;
+const CUSTODY_BPS = 0.002, SEG_MO = 25;
+const ETH_FEE = 0.10, SOL_FEE = 0.03;
+
+let rows = [
+  { id: 1, name: 'PC 1', firm: '', eth: '', sol: '' },
+  { id: 2, name: 'PC 2', firm: '', eth: '', sol: '' },
+];
+let nid = 3;
+
+/* ── Formatting ── */
+function fmtMoney(n) {
+  if (!n && n !== 0) return '—';
+  if (n === 0) return '—';
+  const abs = Math.abs(n);
+  if (abs >= 1e9)  return '$' + (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+  if (abs >= 1e6)  return '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+  if (abs >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+/* Format a plain number with commas (for qty inputs display) */
+function fmtNum(n) {
+  if (!n) return '';
+  const num = parseFloat(n);
+  if (isNaN(num)) return '';
+  // Show up to 4 decimal places, trim trailing zeros
+  return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
+}
+
+/* Strip commas to get raw numeric string for parsing */
+function stripCommas(s) { return String(s).replace(/,/g, ''); }
+
+/* Format input field display (with commas) */
+function formatInputDisplay(val, decimals) {
+  const n = parseFloat(stripCommas(val));
+  if (isNaN(n) || val === '') return '';
+  return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+}
+
+function calc(r) {
+  const eq = parseFloat(stripCommas(r.eth)) || 0;
+  const sq = parseFloat(stripCommas(r.sol)) || 0;
+  const eu = eq * ETH_PRICE, su = sq * SOL_PRICE, aum = eu + su;
+  const egr = eu * ETH_APY, sgr = su * SOL_APY, gross = egr + sgr;
+  const efs = egr * ETH_FEE, sfs = sgr * SOL_FEE;
+  const cust = aum * CUSTODY_BPS, seg = SEG_MO * 12;
+  const anc = efs + sfs + cust + seg;
+  const net = gross - efs - sfs;
+  const ancNoSeg = efs + sfs + cust;
+  const beMonths = ancNoSeg > 0 ? Math.ceil(SEG_MO / (ancNoSeg / 12)) : null;
+  return { eq, sq, eu, su, aum, gross, net, efs, sfs, cust, seg, anc, beMonths };
+}
+
+function beLabel(mo) {
+  if (!mo) return '<span class="badge be-none">No staking</span>';
+  if (mo <= 3)  return `<span class="badge be-good">${mo} mo</span>`;
+  if (mo <= 12) return `<span class="badge be-ok">${mo} mo</span>`;
+  return `<span class="badge be-bad">${mo} mo</span>`;
+}
+
+/* ── Render PC table ── */
+function renderPCBody() {
+  document.getElementById('pc-body').innerHTML = rows.map(r => {
+    const c = calc(r);
+    const ethQtyDisplay = r.eth ? formatInputDisplay(r.eth, 4) : '';
+    const ethUsdDisplay = r.eth ? formatInputDisplay(c.eu, 0) : '';
+    const solQtyDisplay = r.sol ? formatInputDisplay(r.sol, 4) : '';
+    const solUsdDisplay = r.sol ? formatInputDisplay(c.su, 0) : '';
+    return `<tr id="row-${r.id}">
+      <td class="left"><button class="del-btn" onclick="delRow(${r.id})">×</button></td>
+      <td class="left input-cell"><input value="${r.name}" placeholder="PC name" oninput="upd(${r.id},'name',this.value)" style="text-align:left;min-width:80px"></td>
+      <td class="left input-cell"><input value="${r.firm}" placeholder="Firm name" oninput="upd(${r.id},'firm',this.value)" style="text-align:left;min-width:90px"></td>
+      <td class="input-cell"><input id="eq-${r.id}" value="${ethQtyDisplay}" placeholder="0" oninput="handleEthQty(${r.id},this)" onblur="blurEthQty(${r.id},this)"></td>
+      <td class="input-cell"><input id="eu-${r.id}" value="${ethUsdDisplay}" placeholder="0" oninput="handleEthUsd(${r.id},this)" onblur="blurEthUsd(${r.id},this)"></td>
+      <td class="input-cell"><input id="sq-${r.id}" value="${solQtyDisplay}" placeholder="0" oninput="handleSolQty(${r.id},this)" onblur="blurSolQty(${r.id},this)"></td>
+      <td class="input-cell"><input id="su-${r.id}" value="${solUsdDisplay}" placeholder="0" oninput="handleSolUsd(${r.id},this)" onblur="blurSolUsd(${r.id},this)"></td>
+      <td class="v-muted" id="aum-${r.id}">${fmtMoney(c.aum)}</td>
+      <td class="v-green" id="gross-${r.id}">${fmtMoney(c.gross)}</td>
+      <td class="v-blue"  id="net-${r.id}">${fmtMoney(c.net)}</td>
+      <td class="v-orange" id="ancr-${r.id}">${fmtMoney(c.anc)}</td>
+      <td id="be-${r.id}">${beLabel(c.beMonths)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function refreshRowCells(id) {
+  const r = rows.find(x => x.id === id); if (!r) return;
+  const c = calc(r);
+  const set = (sel, val) => { const el = document.getElementById(sel); if (el) el.textContent = val; };
+  set('aum-'+id,   fmtMoney(c.aum));
+  set('gross-'+id, fmtMoney(c.gross));
+  set('net-'+id,   fmtMoney(c.net));
+  set('ancr-'+id,  fmtMoney(c.anc));
+  const be = document.getElementById('be-'+id);
+  if (be) be.innerHTML = beLabel(c.beMonths);
+  renderSummary();
+  renderAncBody();
+}
+
+/* ── Input handlers with live comma formatting ── */
+function handleEthQty(id, inp) {
+  const raw = stripCommas(inp.value);
+  const r = rows.find(x => x.id === id); if (!r) return;
+  r.eth = raw;
+  const c = calc(r);
+  const usdEl = document.getElementById('eu-'+id);
+  if (usdEl && raw) usdEl.value = formatInputDisplay(c.eu, 0);
+  else if (usdEl) usdEl.value = '';
+  refreshRowCells(id);
+}
+function blurEthQty(id, inp) {
+  const raw = stripCommas(inp.value);
+  inp.value = raw ? formatInputDisplay(raw, 4) : '';
+}
+
+function handleEthUsd(id, inp) {
+  const raw = stripCommas(inp.value);
+  const r = rows.find(x => x.id === id); if (!r) return;
+  r.eth = raw ? (parseFloat(raw) / ETH_PRICE).toString() : '';
+  const qtyEl = document.getElementById('eq-'+id);
+  if (qtyEl && r.eth) qtyEl.value = formatInputDisplay(r.eth, 4);
+  else if (qtyEl) qtyEl.value = '';
+  refreshRowCells(id);
+}
+function blurEthUsd(id, inp) {
+  const raw = stripCommas(inp.value);
+  inp.value = raw ? formatInputDisplay(raw, 0) : '';
+}
+
+function handleSolQty(id, inp) {
+  const raw = stripCommas(inp.value);
+  const r = rows.find(x => x.id === id); if (!r) return;
+  r.sol = raw;
+  const c = calc(r);
+  const usdEl = document.getElementById('su-'+id);
+  if (usdEl && raw) usdEl.value = formatInputDisplay(c.su, 0);
+  else if (usdEl) usdEl.value = '';
+  refreshRowCells(id);
+}
+function blurSolQty(id, inp) {
+  const raw = stripCommas(inp.value);
+  inp.value = raw ? formatInputDisplay(raw, 4) : '';
+}
+
+function handleSolUsd(id, inp) {
+  const raw = stripCommas(inp.value);
+  const r = rows.find(x => x.id === id); if (!r) return;
+  r.sol = raw ? (parseFloat(raw) / SOL_PRICE).toString() : '';
+  const qtyEl = document.getElementById('sq-'+id);
+  if (qtyEl && r.sol) qtyEl.value = formatInputDisplay(r.sol, 4);
+  else if (qtyEl) qtyEl.value = '';
+  refreshRowCells(id);
+}
+function blurSolUsd(id, inp) {
+  const raw = stripCommas(inp.value);
+  inp.value = raw ? formatInputDisplay(raw, 0) : '';
+}
+
+/* ── Anchorage table ── */
+function renderAncBody() {
+  const totals = { efs:0, sfs:0, cust:0, seg:0, anc:0, aum:0 };
+  document.getElementById('anc-body').innerHTML = rows.map(r => {
+    const c = calc(r);
+    totals.efs += c.efs; totals.sfs += c.sfs; totals.cust += c.cust;
+    totals.seg += c.seg; totals.anc += c.anc; totals.aum += c.aum;
+    return `<tr>
+      <td class="left">${r.name || '—'}</td>
+      <td class="left">${r.firm || '—'}</td>
+      <td class="left v-muted">${fmtMoney(c.aum)}</td>
+      <td class="v-orange">${fmtMoney(c.efs)}</td>
+      <td class="v-orange">${fmtMoney(c.sfs)}</td>
+      <td class="v-orange">${fmtMoney(c.cust)}</td>
+      <td class="v-orange">${fmtMoney(c.seg)}</td>
+      <td class="v-orange" style="font-weight:700">${fmtMoney(c.anc)}</td>
+    </tr>`;
+  }).join('') + `<tr class="total-row">
+    <td class="left">Total</td><td></td>
+    <td class="left v-muted">${fmtMoney(totals.aum)}</td>
+    <td class="v-orange">${fmtMoney(totals.efs)}</td>
+    <td class="v-orange">${fmtMoney(totals.sfs)}</td>
+    <td class="v-orange">${fmtMoney(totals.cust)}</td>
+    <td class="v-orange">${fmtMoney(totals.seg)}</td>
+    <td class="v-orange">${fmtMoney(totals.anc)}</td>
+  </tr>`;
+}
+
+/* ── Summary cards ── */
+function renderSummary() {
+  const t = rows.reduce((a, r) => {
+    const c = calc(r);
+    a.aum += c.aum; a.gross += c.gross; a.net += c.net; a.anc += c.anc;
+    a.efs += c.efs; a.sfs += c.sfs; a.cust += c.cust; a.seg += c.seg;
+    return a;
+  }, { aum:0, gross:0, net:0, anc:0, efs:0, sfs:0, cust:0, seg:0 });
+  const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = fmtMoney(v); };
+  s('s-aum', t.aum); s('s-gross', t.gross); s('s-net', t.net); s('s-anc', t.anc);
+  s('a-efs', t.efs); s('a-sfs', t.sfs); s('a-cust', t.cust); s('a-seg', t.seg);
+}
+
+function upd(id, f, v) {
+  const r = rows.find(x => x.id === id);
+  if (r) { r[f] = v; renderSummary(); renderAncBody(); }
+}
+
+function addRow() {
+  rows.push({ id: nid, name: 'PC ' + nid, firm: '', eth: '', sol: '' });
+  nid++;
+  render();
+}
+
+function delRow(id) {
+  if (rows.length === 1) return;
+  rows = rows.filter(r => r.id !== id);
+  render();
+}
+
+function render() { renderPCBody(); renderAncBody(); renderSummary(); }
+
+const d = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+document.getElementById('price-bar').innerHTML = `
+  <div class="price-item">As of <strong>${d}</strong></div>
+  <div class="price-item">ETH <strong>$${ETH_PRICE.toLocaleString()}</strong></div>
+  <div class="price-item">SOL <strong>$${SOL_PRICE.toLocaleString()}</strong></div>
+  <div class="price-item">ETH APY <strong>3.0%</strong></div>
+  <div class="price-item">SOL APY <strong>5.5%</strong></div>
+  <div class="price-item">Custody fee <strong>20 bps</strong></div>
+  <div class="price-item">Seg wallet <strong>$25/mo</strong></div>
+  <div class="price-item">ETH validator <strong>10%</strong></div>
+  <div class="price-item">SOL external <strong>3%</strong></div>
+`;
+
+render();
+</script>
+</body>
+</html>
