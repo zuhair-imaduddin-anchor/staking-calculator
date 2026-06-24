@@ -8,67 +8,72 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F4F5F7; color: #1A1D23; min-height: 100vh; }
 
-  header { background: #0B1F3A; padding: 28px 40px; display: flex; align-items: center; gap: 20px; }
-  .logo-mark { width: 42px; height: 42px; background: #1E6FD9; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -1px; flex-shrink: 0; }
-  header h1 { font-size: 20px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
-  header p  { font-size: 13px; color: #8A9BB5; margin-top: 2px; }
+  header { background: #0B1F3A; padding: 24px 40px; display: flex; align-items: center; gap: 20px; }
+  .logo-mark { width: 40px; height: 40px; background: #1E6FD9; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  header h1 { font-size: 19px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
+  header p  { font-size: 12px; color: #8A9BB5; margin-top: 2px; }
 
-  main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 60px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 28px 40px 60px; }
 
   .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .section-header h2 { font-size: 13px; font-weight: 600; color: #5A6478; text-transform: uppercase; letter-spacing: .7px; white-space: nowrap; }
+  .section-header h2 { font-size: 11px; font-weight: 700; color: #5A6478; text-transform: uppercase; letter-spacing: .8px; white-space: nowrap; }
   .section-line { flex: 1; height: 1px; background: #E2E6ED; }
 
-  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
-  .summary-card { background: #fff; border-radius: 12px; padding: 20px 22px; border: 1px solid #E8ECF2; position: relative; overflow: hidden; }
+  /* Assumptions */
+  .assumptions-panel { background: #fff; border: 1px solid #E8ECF2; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; }
+  .assumptions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .assumption-field label { display: block; font-size: 11px; font-weight: 600; color: #8A9BB5; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .assumption-field input, .assumption-field select { width: 100%; height: 36px; padding: 0 10px; border: 1.5px solid #E2E6ED; border-radius: 8px; background: #F8F9FC; color: #1A1D23; font-size: 13px; font-family: inherit; outline: none; transition: border-color .15s, background .15s; }
+  .assumption-field input:focus, .assumption-field select:focus { border-color: #1E6FD9; background: #fff; }
+  .unit-wrap { position: relative; }
+  .unit-wrap input { padding-right: 28px; }
+  .unit { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; color: #8A9BB5; pointer-events: none; }
+  .reset-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 16px; padding: 5px 12px; border: 1px solid #E2E6ED; border-radius: 7px; background: transparent; font-size: 12px; color: #8A9BB5; cursor: pointer; transition: all .15s; }
+  .reset-btn:hover { background: #F0F4FF; border-color: #1E6FD9; color: #1E6FD9; }
+
+  /* Summary cards */
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
+  .summary-card { background: #fff; border-radius: 12px; padding: 18px 20px; border: 1px solid #E8ECF2; position: relative; overflow: hidden; }
   .summary-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-  .summary-card.card-aum::before   { background: #6C7A96; }
-  .summary-card.card-gross::before { background: #27AE60; }
-  .summary-card.card-net::before   { background: #1E6FD9; }
-  .summary-card.card-anc::before   { background: #E67E22; }
-  .summary-card .card-label { font-size: 12px; color: #8A9BB5; font-weight: 500; margin-bottom: 8px; }
-  .summary-card .card-value { font-size: 26px; font-weight: 700; color: #1A1D23; letter-spacing: -0.5px; }
-  .summary-card.card-gross .card-value { color: #27AE60; }
-  .summary-card.card-net   .card-value { color: #1E6FD9; }
-  .summary-card.card-anc   .card-value { color: #E67E22; }
+  .card-aum::before   { background: #6C7A96; }
+  .card-gross::before { background: #27AE60; }
+  .card-net::before   { background: #1E6FD9; }
+  .card-anc::before   { background: #E67E22; }
+  .card-label { font-size: 11px; color: #8A9BB5; font-weight: 500; margin-bottom: 6px; }
+  .card-value { font-size: 24px; font-weight: 700; color: #1A1D23; letter-spacing: -0.5px; }
+  .card-gross .card-value { color: #27AE60; }
+  .card-net   .card-value { color: #1E6FD9; }
+  .card-anc   .card-value { color: #E67E22; }
 
-  .anc-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 36px; }
-  .anc-tile { background: #FFF8F0; border: 1px solid #FADDBB; border-radius: 10px; padding: 14px 18px; }
-  .anc-tile .tl { font-size: 11px; color: #B06A1A; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
-  .anc-tile .tv { font-size: 20px; font-weight: 700; color: #C05C10; }
+  /* Anc tiles */
+  .anc-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .anc-tile { background: #FFF8F0; border: 1px solid #FADDBB; border-radius: 10px; padding: 13px 16px; }
+  .anc-tile .tl { font-size: 10px; color: #B06A1A; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 5px; }
+  .anc-tile .tv { font-size: 19px; font-weight: 700; color: #C05C10; }
 
-  .table-card { background: #fff; border-radius: 12px; border: 1px solid #E8ECF2; overflow: hidden; margin-bottom: 36px; }
-  .table-card-header { padding: 16px 22px; border-bottom: 1px solid #E8ECF2; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .table-card-header h3 { font-size: 14px; font-weight: 600; color: #1A1D23; }
+  /* Table */
+  .table-card { background: #fff; border-radius: 12px; border: 1px solid #E8ECF2; overflow: hidden; margin-bottom: 32px; }
+  .table-card-header { padding: 14px 20px; border-bottom: 1px solid #E8ECF2; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .table-card-header h3 { font-size: 13px; font-weight: 600; color: #1A1D23; }
   .table-card-header span { font-size: 12px; color: #8A9BB5; }
-
   .tbl-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  thead th { padding: 10px 14px; text-align: right; font-size: 11px; font-weight: 600; color: #8A9BB5; background: #F8F9FC; border-bottom: 1px solid #E8ECF2; white-space: nowrap; }
+  thead th { padding: 9px 13px; text-align: right; font-size: 11px; font-weight: 600; color: #8A9BB5; background: #F8F9FC; border-bottom: 1px solid #E8ECF2; white-space: nowrap; }
   thead th.left { text-align: left; }
-  tbody td { padding: 11px 14px; text-align: right; border-bottom: 1px solid #F2F4F8; color: #1A1D23; white-space: nowrap; vertical-align: middle; }
+  tbody td { padding: 10px 13px; text-align: right; border-bottom: 1px solid #F2F4F8; color: #1A1D23; white-space: nowrap; vertical-align: middle; }
   tbody td.left { text-align: left; }
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:hover td { background: #FAFBFD; }
-  tbody tr:hover td.input-cell { background: #FAFBFD; }
-
-  .input-cell { position: relative; }
-  .input-cell input {
-    border: none; background: transparent; color: #1A1D23;
-    font-size: 13px; font-family: inherit; width: 100%; outline: none;
-    text-align: right; min-width: 90px;
-  }
+  .input-cell input { border: none; background: transparent; color: #1A1D23; font-size: 13px; font-family: inherit; width: 100%; outline: none; text-align: right; min-width: 90px; }
   .input-cell input:focus { background: #EEF4FF; border-radius: 5px; padding: 2px 6px; }
   .input-cell input::placeholder { color: #C0C8D6; }
-  .input-cell.left input { text-align: left; }
-
-  tfoot td { padding: 10px 14px; }
+  tfoot td { padding: 9px 13px; }
   .add-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1.5px dashed #C0C8D6; border-radius: 8px; background: transparent; color: #8A9BB5; font-size: 12px; font-weight: 500; cursor: pointer; transition: all .15s; }
   .add-btn:hover { border-color: #1E6FD9; color: #1E6FD9; background: #EEF4FF; }
-
   .del-btn { background: none; border: none; cursor: pointer; color: #C0C8D6; font-size: 18px; line-height: 1; padding: 0 2px; transition: color .15s; }
   .del-btn:hover { color: #E74C3C; }
 
+  /* Badges */
   .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
   .be-good { background: #D5F5E3; color: #1A7A43; }
   .be-ok   { background: #FEF0D5; color: #9A5A0A; }
@@ -77,19 +82,49 @@
 
   tr.total-row td { background: #F8F9FC; font-weight: 700; font-size: 13px; border-top: 2px solid #E8ECF2; border-bottom: none; }
 
-  .price-bar { background: #0B1F3A; border-radius: 10px; padding: 12px 20px; display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
-  .price-item { font-size: 12px; color: #8A9BB5; }
-  .price-item strong { color: #fff; font-weight: 600; }
-
+  /* Color classes */
   .v-green  { color: #1E8449; font-weight: 500; }
   .v-blue   { color: #1E6FD9; font-weight: 500; }
   .v-orange { color: #C05C10; font-weight: 500; }
   .v-muted  { color: #8A9BB5; }
 
+  /* Hover tooltip for exact values */
+  .has-exact { position: relative; cursor: default; }
+  .has-exact:hover::after {
+    content: attr(data-exact);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0B1F3A;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 7px;
+    pointer-events: none;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    user-select: text;
+  }
+  .has-exact:hover::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #0B1F3A;
+    pointer-events: none;
+    z-index: 999;
+  }
+
   @media (max-width: 900px) {
     main { padding: 20px 16px 40px; }
-    header { padding: 20px 16px; }
+    header { padding: 18px 16px; }
     .summary-grid, .anc-breakdown { grid-template-columns: 1fr 1fr; }
+    .assumptions-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -104,41 +139,70 @@
 </header>
 
 <main>
-  <div class="price-bar" id="price-bar"></div>
+
+  <div class="section-header"><h2>Assumptions</h2><div class="section-line"></div></div>
+  <div class="assumptions-panel">
+    <div class="assumptions-grid">
+      <div class="assumption-field">
+        <label>ETH price</label>
+        <div class="unit-wrap"><input type="text" id="a-eth-price" value="1,637" oninput="onAssumption()"><span class="unit">$</span></div>
+      </div>
+      <div class="assumption-field">
+        <label>SOL price</label>
+        <div class="unit-wrap"><input type="text" id="a-sol-price" value="65" oninput="onAssumption()"><span class="unit">$</span></div>
+      </div>
+      <div class="assumption-field">
+        <label>ETH APY</label>
+        <div class="unit-wrap"><input type="text" id="a-eth-apy" value="3" oninput="onAssumption()"><span class="unit">%</span></div>
+      </div>
+      <div class="assumption-field">
+        <label>SOL APY</label>
+        <div class="unit-wrap"><input type="text" id="a-sol-apy" value="5.5" oninput="onAssumption()"><span class="unit">%</span></div>
+      </div>
+      <div class="assumption-field">
+        <label>Custody fee</label>
+        <select id="a-custody" onchange="onAssumption()">
+          <option value="0.0020" selected>20 bps</option>
+          <option value="0.0015">15 bps</option>
+        </select>
+      </div>
+      <div class="assumption-field">
+        <label>Seg wallet ($/mo)</label>
+        <div class="unit-wrap"><input type="text" id="a-seg" value="25" oninput="onAssumption()"><span class="unit">$</span></div>
+      </div>
+      <div class="assumption-field">
+        <label>ETH validator fee</label>
+        <div class="unit-wrap"><input type="text" id="a-eth-fee" value="10" oninput="onAssumption()"><span class="unit">%</span></div>
+      </div>
+      <div class="assumption-field">
+        <label>SOL external fee</label>
+        <div class="unit-wrap"><input type="text" id="a-sol-fee" value="3" oninput="onAssumption()"><span class="unit">%</span></div>
+      </div>
+    </div>
+    <button class="reset-btn" onclick="resetAssumptions()">↺ Reset to defaults</button>
+  </div>
 
   <div class="section-header"><h2>Portfolio summary</h2><div class="section-line"></div></div>
   <div class="summary-grid">
-    <div class="summary-card card-aum">
-      <div class="card-label">Total AUM staked</div>
-      <div class="card-value" id="s-aum">—</div>
-    </div>
-    <div class="summary-card card-gross">
-      <div class="card-label">Client gross staking rev</div>
-      <div class="card-value" id="s-gross">—</div>
-    </div>
-    <div class="summary-card card-net">
-      <div class="card-label">Client net staking rev</div>
-      <div class="card-value" id="s-net">—</div>
-    </div>
-    <div class="summary-card card-anc">
-      <div class="card-label">Anchorage total revenue</div>
-      <div class="card-value" id="s-anc">—</div>
-    </div>
+    <div class="summary-card card-aum">  <div class="card-label">Total AUM staked</div>       <div class="card-value" id="s-aum">—</div></div>
+    <div class="summary-card card-gross"><div class="card-label">Client gross staking rev</div> <div class="card-value" id="s-gross">—</div></div>
+    <div class="summary-card card-net">  <div class="card-label">Client net staking rev</div>  <div class="card-value" id="s-net">—</div></div>
+    <div class="summary-card card-anc">  <div class="card-label">Anchorage total revenue</div> <div class="card-value" id="s-anc">—</div></div>
   </div>
 
   <div class="section-header"><h2>Anchorage revenue breakdown</h2><div class="section-line"></div></div>
   <div class="anc-breakdown">
-    <div class="anc-tile"><div class="tl">ETH validator fee (10%)</div><div class="tv" id="a-efs">—</div></div>
-    <div class="anc-tile"><div class="tl">SOL external fee (3%)</div><div class="tv" id="a-sfs">—</div></div>
-    <div class="anc-tile"><div class="tl">Custody fee (20 bps)</div><div class="tv" id="a-cust">—</div></div>
-    <div class="anc-tile"><div class="tl">Seg wallet fees</div><div class="tv" id="a-seg">—</div></div>
+    <div class="anc-tile"><div class="tl">ETH validator fee</div><div class="tv" id="a-efs">—</div></div>
+    <div class="anc-tile"><div class="tl">SOL external fee</div><div class="tv" id="a-sfs">—</div></div>
+    <div class="anc-tile"><div class="tl">Custody fees</div>    <div class="tv" id="a-cust">—</div></div>
+    <div class="anc-tile"><div class="tl">Seg wallet fees</div> <div class="tv" id="a-seg-total">—</div></div>
   </div>
 
   <div class="section-header"><h2>PC accounts</h2><div class="section-line"></div></div>
   <div class="table-card">
     <div class="table-card-header">
       <h3>Enter positions — type token quantity or dollar amount and the other syncs</h3>
-      <span>ETH 3% APY &nbsp;·&nbsp; SOL 5.5% APY</span>
+      <span id="apy-hint">ETH 3% APY · SOL 5.5% APY</span>
     </div>
     <div class="tbl-wrap">
       <table>
@@ -159,9 +223,7 @@
           </tr>
         </thead>
         <tbody id="pc-body"></tbody>
-        <tfoot>
-          <tr><td colspan="12"><button class="add-btn" onclick="addRow()">+ Add PC</button></td></tr>
-        </tfoot>
+        <tfoot><tr><td colspan="12"><button class="add-btn" onclick="addRow()">+ Add PC</button></td></tr></tfoot>
       </table>
     </div>
   </div>
@@ -170,7 +232,7 @@
   <div class="table-card">
     <div class="table-card-header">
       <h3>Fee breakdown by PC</h3>
-      <span>Custody 20 bps · Seg wallet $25/mo · ETH validator 10% · SOL external 3%</span>
+      <span id="fee-hint">Custody 20 bps · Seg wallet $25/mo · ETH validator 10% · SOL external 3%</span>
     </div>
     <div class="tbl-wrap">
       <table>
@@ -179,10 +241,10 @@
             <th class="left">PC name</th>
             <th class="left">Firm</th>
             <th class="left">AUM</th>
-            <th>ETH validator (10%)</th>
-            <th>SOL external (3%)</th>
-            <th>Custody (20 bps)</th>
-            <th>Seg wallet</th>
+            <th id="th-efs">ETH validator (10%)</th>
+            <th id="th-sfs">SOL external (3%)</th>
+            <th id="th-cust">Custody (20 bps)</th>
+            <th id="th-seg">Seg wallet</th>
             <th>Total Anc rev</th>
           </tr>
         </thead>
@@ -190,62 +252,161 @@
       </table>
     </div>
   </div>
+
 </main>
 
 <script>
-const ETH_PRICE = 1637, SOL_PRICE = 65;
-const ETH_APY = 0.03, SOL_APY = 0.055;
-const CUSTODY_BPS = 0.002, SEG_MO = 25;
-const ETH_FEE = 0.10, SOL_FEE = 0.03;
+/* ─────────────────────────────────────────
+   HELPERS
+───────────────────────────────────────── */
+function stripCommas(s) {
+  return String(s).replace(/,/g, '');
+}
 
+// Rounded display: $1.23B / $4.56M / $789,012
+function fmtMoney(n) {
+  if (!n && n !== 0) return '—';
+  if (n === 0) return '—';
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return '$' + (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+  if (abs >= 1e6) return '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+// Full-precision exact value: $1,234,567.89
+function fmtExact(n) {
+  if (!n && n !== 0) return null;
+  if (n === 0) return null;
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Set a td element with display value + tooltip if rounded
+function setMoneyCell(el, n) {
+  if (!el) return;
+  const display = fmtMoney(n);
+  const exact   = fmtExact(n);
+  el.textContent = display;
+  if (exact && display !== exact) {
+    el.classList.add('has-exact');
+    el.setAttribute('data-exact', exact);
+  } else {
+    el.classList.remove('has-exact');
+    el.removeAttribute('data-exact');
+  }
+}
+
+// Build a <td> HTML string with tooltip support
+function tdMoney(cls, n) {
+  const display = fmtMoney(n);
+  const exact   = fmtExact(n);
+  const tooltip = (exact && display !== exact)
+    ? ` class="${cls} has-exact" data-exact="${exact}"`
+    : ` class="${cls}"`;
+  return `<td${tooltip}>${display}</td>`;
+}
+
+// Number input formatting
+function fmtInput(n) {
+  if (n === '' || n === null || n === undefined) return '';
+  const num = parseFloat(n);
+  if (isNaN(num)) return '';
+  return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
+}
+
+function formatOnBlur(inp, decimals) {
+  const raw = parseFloat(stripCommas(inp.value));
+  inp.value = isNaN(raw) ? '' : raw.toLocaleString('en-US', { maximumFractionDigits: decimals });
+}
+
+/* ─────────────────────────────────────────
+   ASSUMPTIONS
+───────────────────────────────────────── */
+const DEFAULTS = {
+  ethPrice: 1637, solPrice: 65,
+  ethApy: 3, solApy: 5.5,
+  custodyBps: 0.0020, segMo: 25,
+  ethFee: 10, solFee: 3
+};
+
+function getA() {
+  return {
+    ethPrice:   parseFloat(stripCommas(document.getElementById('a-eth-price').value)) || DEFAULTS.ethPrice,
+    solPrice:   parseFloat(stripCommas(document.getElementById('a-sol-price').value)) || DEFAULTS.solPrice,
+    ethApy:     (parseFloat(document.getElementById('a-eth-apy').value)  || DEFAULTS.ethApy)  / 100,
+    solApy:     (parseFloat(document.getElementById('a-sol-apy').value)  || DEFAULTS.solApy)  / 100,
+    custodyBps: parseFloat(document.getElementById('a-custody').value),
+    segMo:      parseFloat(stripCommas(document.getElementById('a-seg').value)) || DEFAULTS.segMo,
+    ethFee:     (parseFloat(document.getElementById('a-eth-fee').value)  || DEFAULTS.ethFee)  / 100,
+    solFee:     (parseFloat(document.getElementById('a-sol-fee').value)  || DEFAULTS.solFee)  / 100,
+  };
+}
+
+function resetAssumptions() {
+  document.getElementById('a-eth-price').value = (1637).toLocaleString('en-US');
+  document.getElementById('a-sol-price').value = '65';
+  document.getElementById('a-eth-apy').value   = '3';
+  document.getElementById('a-sol-apy').value   = '5.5';
+  document.getElementById('a-custody').value   = '0.0020';
+  document.getElementById('a-seg').value        = '25';
+  document.getElementById('a-eth-fee').value   = '10';
+  document.getElementById('a-sol-fee').value   = '3';
+  onAssumption();
+}
+
+function onAssumption() {
+  const a = getA();
+  const custBps = a.custodyBps === 0.0020 ? '20' : '15';
+  document.getElementById('apy-hint').textContent =
+    `ETH ${(a.ethApy*100).toFixed(1)}% APY · SOL ${(a.solApy*100).toFixed(1)}% APY`;
+  document.getElementById('fee-hint').textContent =
+    `Custody ${custBps} bps · Seg wallet $${a.segMo}/mo · ETH validator ${(a.ethFee*100).toFixed(0)}% · SOL external ${(a.solFee*100).toFixed(0)}%`;
+  document.getElementById('th-efs').textContent  = `ETH validator (${(a.ethFee*100).toFixed(0)}%)`;
+  document.getElementById('th-sfs').textContent  = `SOL external (${(a.solFee*100).toFixed(0)}%)`;
+  document.getElementById('th-cust').textContent = `Custody (${custBps} bps)`;
+  document.getElementById('th-seg').textContent  = `Seg wallet ($${a.segMo}/mo)`;
+  // Re-sync USD columns for all rows
+  rows.forEach(r => {
+    const eq = parseFloat(stripCommas(r.eth)) || 0;
+    const sq = parseFloat(stripCommas(r.sol)) || 0;
+    const euEl = document.getElementById('eu-' + r.id);
+    const suEl = document.getElementById('su-' + r.id);
+    if (euEl) euEl.value = eq ? fmtInput(eq * a.ethPrice) : '';
+    if (suEl) suEl.value = sq ? fmtInput(sq * a.solPrice) : '';
+  });
+  renderAll();
+}
+
+/* ─────────────────────────────────────────
+   DATA
+───────────────────────────────────────── */
 let rows = [
   { id: 1, name: 'PC 1', firm: '', eth: '', sol: '' },
   { id: 2, name: 'PC 2', firm: '', eth: '', sol: '' },
 ];
 let nid = 3;
 
-/* ── Formatting ── */
-function fmtMoney(n) {
-  if (!n && n !== 0) return '—';
-  if (n === 0) return '—';
-  const abs = Math.abs(n);
-  if (abs >= 1e9)  return '$' + (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (abs >= 1e6)  return '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-  if (abs >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
-  return '$' + Math.round(n).toLocaleString('en-US');
-}
-
-/* Format a plain number with commas (for qty inputs display) */
-function fmtNum(n) {
-  if (!n) return '';
-  const num = parseFloat(n);
-  if (isNaN(num)) return '';
-  // Show up to 4 decimal places, trim trailing zeros
-  return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
-}
-
-/* Strip commas to get raw numeric string for parsing */
-function stripCommas(s) { return String(s).replace(/,/g, ''); }
-
-/* Format input field display (with commas) */
-function formatInputDisplay(val, decimals) {
-  const n = parseFloat(stripCommas(val));
-  if (isNaN(n) || val === '') return '';
-  return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: decimals });
-}
-
+/* ─────────────────────────────────────────
+   CALC
+───────────────────────────────────────── */
 function calc(r) {
-  const eq = parseFloat(stripCommas(r.eth)) || 0;
-  const sq = parseFloat(stripCommas(r.sol)) || 0;
-  const eu = eq * ETH_PRICE, su = sq * SOL_PRICE, aum = eu + su;
-  const egr = eu * ETH_APY, sgr = su * SOL_APY, gross = egr + sgr;
-  const efs = egr * ETH_FEE, sfs = sgr * SOL_FEE;
-  const cust = aum * CUSTODY_BPS, seg = SEG_MO * 12;
-  const anc = efs + sfs + cust + seg;
-  const net = gross - efs - sfs;
-  const ancNoSeg = efs + sfs + cust;
-  const beMonths = ancNoSeg > 0 ? Math.ceil(SEG_MO / (ancNoSeg / 12)) : null;
-  return { eq, sq, eu, su, aum, gross, net, efs, sfs, cust, seg, anc, beMonths };
+  const a   = getA();
+  const eq  = parseFloat(stripCommas(r.eth)) || 0;
+  const sq  = parseFloat(stripCommas(r.sol)) || 0;
+  const eu  = eq * a.ethPrice;
+  const su  = sq * a.solPrice;
+  const aum = eu + su;
+  const egr = eu * a.ethApy;
+  const sgr = su * a.solApy;
+  const gross = egr + sgr;
+  const efs = egr * a.ethFee;
+  const sfs = sgr * a.solFee;
+  const cust = aum * a.custodyBps;
+  const seg  = a.segMo * 12;
+  const anc  = efs + sfs + cust + seg;
+  const net  = gross - efs - sfs;
+  const ancNoSeg  = efs + sfs + cust;
+  const beMonths  = ancNoSeg > 0 ? Math.ceil(a.segMo / (ancNoSeg / 12)) : null;
+  return { eu, su, aum, gross, net, efs, sfs, cust, seg, anc, beMonths };
 }
 
 function beLabel(mo) {
@@ -255,26 +416,28 @@ function beLabel(mo) {
   return `<span class="badge be-bad">${mo} mo</span>`;
 }
 
-/* ── Render PC table ── */
+/* ─────────────────────────────────────────
+   RENDER
+───────────────────────────────────────── */
 function renderPCBody() {
   document.getElementById('pc-body').innerHTML = rows.map(r => {
-    const c = calc(r);
-    const ethQtyDisplay = r.eth ? formatInputDisplay(r.eth, 4) : '';
-    const ethUsdDisplay = r.eth ? formatInputDisplay(c.eu, 0) : '';
-    const solQtyDisplay = r.sol ? formatInputDisplay(r.sol, 4) : '';
-    const solUsdDisplay = r.sol ? formatInputDisplay(c.su, 0) : '';
+    const c   = calc(r);
+    const eqD = r.eth ? fmtInput(parseFloat(stripCommas(r.eth))) : '';
+    const euD = r.eth ? fmtInput(c.eu) : '';
+    const sqD = r.sol ? fmtInput(parseFloat(stripCommas(r.sol))) : '';
+    const suD = r.sol ? fmtInput(c.su) : '';
     return `<tr id="row-${r.id}">
       <td class="left"><button class="del-btn" onclick="delRow(${r.id})">×</button></td>
       <td class="left input-cell"><input value="${r.name}" placeholder="PC name" oninput="upd(${r.id},'name',this.value)" style="text-align:left;min-width:80px"></td>
       <td class="left input-cell"><input value="${r.firm}" placeholder="Firm name" oninput="upd(${r.id},'firm',this.value)" style="text-align:left;min-width:90px"></td>
-      <td class="input-cell"><input id="eq-${r.id}" value="${ethQtyDisplay}" placeholder="0" oninput="handleEthQty(${r.id},this)" onblur="blurEthQty(${r.id},this)"></td>
-      <td class="input-cell"><input id="eu-${r.id}" value="${ethUsdDisplay}" placeholder="0" oninput="handleEthUsd(${r.id},this)" onblur="blurEthUsd(${r.id},this)"></td>
-      <td class="input-cell"><input id="sq-${r.id}" value="${solQtyDisplay}" placeholder="0" oninput="handleSolQty(${r.id},this)" onblur="blurSolQty(${r.id},this)"></td>
-      <td class="input-cell"><input id="su-${r.id}" value="${solUsdDisplay}" placeholder="0" oninput="handleSolUsd(${r.id},this)" onblur="blurSolUsd(${r.id},this)"></td>
-      <td class="v-muted" id="aum-${r.id}">${fmtMoney(c.aum)}</td>
-      <td class="v-green" id="gross-${r.id}">${fmtMoney(c.gross)}</td>
-      <td class="v-blue"  id="net-${r.id}">${fmtMoney(c.net)}</td>
-      <td class="v-orange" id="ancr-${r.id}">${fmtMoney(c.anc)}</td>
+      <td class="input-cell"><input id="eq-${r.id}" value="${eqD}" placeholder="0" oninput="handleEthQty(${r.id},this)" onblur="formatOnBlur(this,4)"></td>
+      <td class="input-cell"><input id="eu-${r.id}" value="${euD}" placeholder="0" oninput="handleEthUsd(${r.id},this)" onblur="formatOnBlur(this,0)"></td>
+      <td class="input-cell"><input id="sq-${r.id}" value="${sqD}" placeholder="0" oninput="handleSolQty(${r.id},this)" onblur="formatOnBlur(this,4)"></td>
+      <td class="input-cell"><input id="su-${r.id}" value="${suD}" placeholder="0" oninput="handleSolUsd(${r.id},this)" onblur="formatOnBlur(this,0)"></td>
+      ${tdMoney('v-muted',  c.aum)}
+      ${tdMoney('v-green',  c.gross)}
+      ${tdMoney('v-blue',   c.net)}
+      ${tdMoney('v-orange', c.anc)}
       <td id="be-${r.id}">${beLabel(c.beMonths)}</td>
     </tr>`;
   }).join('');
@@ -283,150 +446,128 @@ function renderPCBody() {
 function refreshRowCells(id) {
   const r = rows.find(x => x.id === id); if (!r) return;
   const c = calc(r);
-  const set = (sel, val) => { const el = document.getElementById(sel); if (el) el.textContent = val; };
-  set('aum-'+id,   fmtMoney(c.aum));
-  set('gross-'+id, fmtMoney(c.gross));
-  set('net-'+id,   fmtMoney(c.net));
-  set('ancr-'+id,  fmtMoney(c.anc));
-  const be = document.getElementById('be-'+id);
-  if (be) be.innerHTML = beLabel(c.beMonths);
+  const row = document.getElementById('row-' + id); if (!row) return;
+  const tds = row.querySelectorAll('td');
+  // tds: 0=del, 1=name, 2=firm, 3=eth-qty, 4=eth-usd, 5=sol-qty, 6=sol-usd, 7=aum, 8=gross, 9=net, 10=anc, 11=be
+  setMoneyCell(tds[7],  c.aum);   tds[7].className  = 'v-muted';
+  setMoneyCell(tds[8],  c.gross); tds[8].className  = 'v-green';
+  setMoneyCell(tds[9],  c.net);   tds[9].className  = 'v-blue';
+  setMoneyCell(tds[10], c.anc);   tds[10].className = 'v-orange';
+  // re-add has-exact if needed
+  [{ el: tds[7], n: c.aum }, { el: tds[8], n: c.gross }, { el: tds[9], n: c.net }, { el: tds[10], n: c.anc }]
+    .forEach(({ el, n }) => {
+      const display = fmtMoney(n), exact = fmtExact(n);
+      if (exact && display !== exact) { el.classList.add('has-exact'); el.setAttribute('data-exact', exact); }
+      else { el.classList.remove('has-exact'); el.removeAttribute('data-exact'); }
+    });
+  tds[11].innerHTML = beLabel(c.beMonths);
   renderSummary();
   renderAncBody();
 }
 
-/* ── Input handlers with live comma formatting ── */
+function renderAncBody() {
+  const t = { efs:0, sfs:0, cust:0, seg:0, anc:0, aum:0 };
+  document.getElementById('anc-body').innerHTML = rows.map(r => {
+    const c = calc(r);
+    t.efs += c.efs; t.sfs += c.sfs; t.cust += c.cust;
+    t.seg += c.seg; t.anc += c.anc; t.aum  += c.aum;
+    return `<tr>
+      <td class="left">${r.name || '—'}</td>
+      <td class="left">${r.firm || '—'}</td>
+      ${tdMoney('left v-muted', c.aum)}
+      ${tdMoney('v-orange', c.efs)}
+      ${tdMoney('v-orange', c.sfs)}
+      ${tdMoney('v-orange', c.cust)}
+      ${tdMoney('v-orange', c.seg)}
+      ${tdMoney('v-orange', c.anc)}
+    </tr>`;
+  }).join('') + `<tr class="total-row">
+    <td class="left">Total</td><td></td>
+    ${tdMoney('left v-muted', t.aum)}
+    ${tdMoney('v-orange', t.efs)}
+    ${tdMoney('v-orange', t.sfs)}
+    ${tdMoney('v-orange', t.cust)}
+    ${tdMoney('v-orange', t.seg)}
+    ${tdMoney('v-orange', t.anc)}
+  </tr>`;
+}
+
+function renderSummary() {
+  const t = rows.reduce((a, r) => {
+    const c = calc(r);
+    a.aum += c.aum; a.gross += c.gross; a.net += c.net; a.anc += c.anc;
+    a.efs += c.efs; a.sfs   += c.sfs;   a.cust += c.cust; a.seg += c.seg;
+    return a;
+  }, { aum:0, gross:0, net:0, anc:0, efs:0, sfs:0, cust:0, seg:0 });
+
+  [['s-aum', t.aum], ['s-gross', t.gross], ['s-net', t.net], ['s-anc', t.anc],
+   ['a-efs', t.efs], ['a-sfs', t.sfs], ['a-cust', t.cust], ['a-seg-total', t.seg]]
+  .forEach(([id, n]) => setMoneyCell(document.getElementById(id), n));
+}
+
+function renderAll() { renderPCBody(); renderAncBody(); renderSummary(); }
+
+/* ─────────────────────────────────────────
+   INPUT HANDLERS
+───────────────────────────────────────── */
+function upd(id, f, v) {
+  const r = rows.find(x => x.id === id);
+  if (r) { r[f] = v; renderSummary(); renderAncBody(); }
+}
+
 function handleEthQty(id, inp) {
   const raw = stripCommas(inp.value);
   const r = rows.find(x => x.id === id); if (!r) return;
   r.eth = raw;
-  const c = calc(r);
-  const usdEl = document.getElementById('eu-'+id);
-  if (usdEl && raw) usdEl.value = formatInputDisplay(c.eu, 0);
-  else if (usdEl) usdEl.value = '';
+  const usdEl = document.getElementById('eu-' + id);
+  if (usdEl) usdEl.value = raw ? fmtInput(parseFloat(raw) * getA().ethPrice) : '';
   refreshRowCells(id);
-}
-function blurEthQty(id, inp) {
-  const raw = stripCommas(inp.value);
-  inp.value = raw ? formatInputDisplay(raw, 4) : '';
 }
 
 function handleEthUsd(id, inp) {
   const raw = stripCommas(inp.value);
   const r = rows.find(x => x.id === id); if (!r) return;
-  r.eth = raw ? (parseFloat(raw) / ETH_PRICE).toString() : '';
-  const qtyEl = document.getElementById('eq-'+id);
-  if (qtyEl && r.eth) qtyEl.value = formatInputDisplay(r.eth, 4);
-  else if (qtyEl) qtyEl.value = '';
+  r.eth = raw ? String(parseFloat(raw) / getA().ethPrice) : '';
+  const qtyEl = document.getElementById('eq-' + id);
+  if (qtyEl) qtyEl.value = r.eth ? fmtInput(parseFloat(r.eth)) : '';
   refreshRowCells(id);
-}
-function blurEthUsd(id, inp) {
-  const raw = stripCommas(inp.value);
-  inp.value = raw ? formatInputDisplay(raw, 0) : '';
 }
 
 function handleSolQty(id, inp) {
   const raw = stripCommas(inp.value);
   const r = rows.find(x => x.id === id); if (!r) return;
   r.sol = raw;
-  const c = calc(r);
-  const usdEl = document.getElementById('su-'+id);
-  if (usdEl && raw) usdEl.value = formatInputDisplay(c.su, 0);
-  else if (usdEl) usdEl.value = '';
+  const usdEl = document.getElementById('su-' + id);
+  if (usdEl) usdEl.value = raw ? fmtInput(parseFloat(raw) * getA().solPrice) : '';
   refreshRowCells(id);
-}
-function blurSolQty(id, inp) {
-  const raw = stripCommas(inp.value);
-  inp.value = raw ? formatInputDisplay(raw, 4) : '';
 }
 
 function handleSolUsd(id, inp) {
   const raw = stripCommas(inp.value);
   const r = rows.find(x => x.id === id); if (!r) return;
-  r.sol = raw ? (parseFloat(raw) / SOL_PRICE).toString() : '';
-  const qtyEl = document.getElementById('sq-'+id);
-  if (qtyEl && r.sol) qtyEl.value = formatInputDisplay(r.sol, 4);
-  else if (qtyEl) qtyEl.value = '';
+  r.sol = raw ? String(parseFloat(raw) / getA().solPrice) : '';
+  const qtyEl = document.getElementById('sq-' + id);
+  if (qtyEl) qtyEl.value = r.sol ? fmtInput(parseFloat(r.sol)) : '';
   refreshRowCells(id);
-}
-function blurSolUsd(id, inp) {
-  const raw = stripCommas(inp.value);
-  inp.value = raw ? formatInputDisplay(raw, 0) : '';
-}
-
-/* ── Anchorage table ── */
-function renderAncBody() {
-  const totals = { efs:0, sfs:0, cust:0, seg:0, anc:0, aum:0 };
-  document.getElementById('anc-body').innerHTML = rows.map(r => {
-    const c = calc(r);
-    totals.efs += c.efs; totals.sfs += c.sfs; totals.cust += c.cust;
-    totals.seg += c.seg; totals.anc += c.anc; totals.aum += c.aum;
-    return `<tr>
-      <td class="left">${r.name || '—'}</td>
-      <td class="left">${r.firm || '—'}</td>
-      <td class="left v-muted">${fmtMoney(c.aum)}</td>
-      <td class="v-orange">${fmtMoney(c.efs)}</td>
-      <td class="v-orange">${fmtMoney(c.sfs)}</td>
-      <td class="v-orange">${fmtMoney(c.cust)}</td>
-      <td class="v-orange">${fmtMoney(c.seg)}</td>
-      <td class="v-orange" style="font-weight:700">${fmtMoney(c.anc)}</td>
-    </tr>`;
-  }).join('') + `<tr class="total-row">
-    <td class="left">Total</td><td></td>
-    <td class="left v-muted">${fmtMoney(totals.aum)}</td>
-    <td class="v-orange">${fmtMoney(totals.efs)}</td>
-    <td class="v-orange">${fmtMoney(totals.sfs)}</td>
-    <td class="v-orange">${fmtMoney(totals.cust)}</td>
-    <td class="v-orange">${fmtMoney(totals.seg)}</td>
-    <td class="v-orange">${fmtMoney(totals.anc)}</td>
-  </tr>`;
-}
-
-/* ── Summary cards ── */
-function renderSummary() {
-  const t = rows.reduce((a, r) => {
-    const c = calc(r);
-    a.aum += c.aum; a.gross += c.gross; a.net += c.net; a.anc += c.anc;
-    a.efs += c.efs; a.sfs += c.sfs; a.cust += c.cust; a.seg += c.seg;
-    return a;
-  }, { aum:0, gross:0, net:0, anc:0, efs:0, sfs:0, cust:0, seg:0 });
-  const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = fmtMoney(v); };
-  s('s-aum', t.aum); s('s-gross', t.gross); s('s-net', t.net); s('s-anc', t.anc);
-  s('a-efs', t.efs); s('a-sfs', t.sfs); s('a-cust', t.cust); s('a-seg', t.seg);
-}
-
-function upd(id, f, v) {
-  const r = rows.find(x => x.id === id);
-  if (r) { r[f] = v; renderSummary(); renderAncBody(); }
 }
 
 function addRow() {
   rows.push({ id: nid, name: 'PC ' + nid, firm: '', eth: '', sol: '' });
   nid++;
-  render();
+  renderAll();
 }
 
 function delRow(id) {
   if (rows.length === 1) return;
   rows = rows.filter(r => r.id !== id);
-  render();
+  renderAll();
 }
 
-function render() { renderPCBody(); renderAncBody(); renderSummary(); }
-
-const d = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-document.getElementById('price-bar').innerHTML = `
-  <div class="price-item">As of <strong>${d}</strong></div>
-  <div class="price-item">ETH <strong>$${ETH_PRICE.toLocaleString()}</strong></div>
-  <div class="price-item">SOL <strong>$${SOL_PRICE.toLocaleString()}</strong></div>
-  <div class="price-item">ETH APY <strong>3.0%</strong></div>
-  <div class="price-item">SOL APY <strong>5.5%</strong></div>
-  <div class="price-item">Custody fee <strong>20 bps</strong></div>
-  <div class="price-item">Seg wallet <strong>$25/mo</strong></div>
-  <div class="price-item">ETH validator <strong>10%</strong></div>
-  <div class="price-item">SOL external <strong>3%</strong></div>
-`;
-
-render();
+/* ─────────────────────────────────────────
+   INIT
+───────────────────────────────────────── */
+renderAll();
+onAssumption();
 </script>
 </body>
 </html>
